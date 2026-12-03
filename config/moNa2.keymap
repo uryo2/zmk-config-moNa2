@@ -80,7 +80,7 @@
         };
 
         arrow_layer_gesture {
-            layers = <9>;  // ARROW_NUMレイヤー（layer 9）
+            layers = <9 12>;  // ARROW_NUMレイヤー（layer 9 / 12）
             bindings = <&mouse_gesture_on>, <&l3_exit>;
         };
 
@@ -106,7 +106,7 @@
         zero1 {
             bindings = <&kp KP_NUMBER_0>;
             key-positions = <29 30 31>;
-            layers = <9 10>;
+            layers = <9 10 12>;
         };
 
         mb3 {
@@ -130,13 +130,13 @@
         zero2 {
             bindings = <&kp KP_NUMBER_0>;
             key-positions = <17 18 19>;
-            layers = <9 10>;
+            layers = <9 10 12>;
         };
 
         zero3 {
             bindings = <&kp KP_NUMBER_0>;
             key-positions = <6 7 8>;
-            layers = <9 10>;
+            layers = <9 10 12>;
         };
 
         bootloader {
@@ -601,16 +601,18 @@
             >;
         };
 
-        // Layer 2: 数字テンキー（Layer 10の後継が使用中のため透明化）
+        // Layer 2: Mac 用デフォルトレイヤー（DYA Studio の OS 別デフォルトレイヤーで macOS に割り当て）
 
-        layer_2_placeholder {
-            display-name = "Layer 2";
+        mac_default_layer {
+            display-name = "Mac";
             bindings = <
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                          &trans
+&mt ESCAPE Q                   &kp W                     &kp E         &kp R               &kp T                                                                   &kp Y          &kp U  &kp I             &kp O            &mt JP_MINUS P
+&hold_pref_shift LEFT_SHIFT A  &hold_pref_shift LG(S) S  &kp D         &lt 7 F             &kp G                                                 &mt PRINTSCREEN F5  &kp H          &kp J  &kp K             &lt 5 L          &lt 1 JP_COLON
+&hold_pref_shift LEFT_SHIFT Z  &mt LG(X) X               &mt LG(C) C   &mt LG(V) V         &kp B                   &lt 6 ESCAPE                  &lt 6 ESC         &kp N          &kp M  &mt JP_SQT COMMA  &mt JP_SEMI DOT  &hold_pref_shift RIGHT_SHIFT SLASH
+&mo 11                         &kp LEFT_CONTROL          &kp LEFT_ALT  &lt 12 LANGUAGE_2   &mt LEFT_COMMAND SPACE  &mt_exit_AML_on_tap LEFT_SHIFT LANGUAGE_1       &kp BACKSPACE  &lt 8 ENTER                                            &mo 7
             >;
+
+            sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
         // Layer 3: 矢印+数字（Layer 9の後継が使用中のため透明化）
@@ -710,6 +712,18 @@
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
+
+        mac_layer_9 {
+            display-name = "MAC_ARROW";
+            bindings = <
+&kp TAB  &kp LC(LS(TAB))     &td_up              &kp LC(TAB)          &mt LS(LG(UP_ARROW)) LG(LEFT_ARROW)                              &mt JP_PRCNT KP_SLASH  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &mt JP_UNDER JP_MINUS
+&trans   &td_left            &td_down            &td_right            &mt LS(LG(DOWN_ARROW)) LG(RIGHT_ARROW)         &kp KP_NUMLOCK    &mt JP_BSLH JP_ASTER   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &mt JP_AMPRS JP_PLUS
+&trans   &kp LC(LEFT_ARROW)  &kp LA(DOWN_ARROW)  &kp LC(RIGHT_ARROW)  &trans                                 &trans    &mt JP_AT PERIOD  &mtzeropoint 0 KP_N0   &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp JP_EQUAL
+&trans   &trans              &trans              &mo 12               &mo 10                                 &mo 11    &trans            &trans                                                                    &trans
+            >;
+
+            sensor-bindings = <&rsr_scroll &rsr_trans>;
+        };
     };
 };
 
@@ -730,7 +744,7 @@
     };
 
     layer-9 {
-        layers = <9>;
+        layers = <9 12>;
         input-processors = <&zip_mouse_gesture_l3>, <&zip_xy_scaler 1 1>;
     };
 
