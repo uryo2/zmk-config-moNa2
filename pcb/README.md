@@ -13,7 +13,7 @@
 | `pcb/moNa2_L/moNa2_L.kicad_pcb` | 左手基板 PCBレイアウト（2層配線済み・未配線0） |
 | `pcb/moNa2_L/moNa2_L_gerber.zip` | **左手基板 JLCPCB 発注用ガーバー/ドリル ZIP** |
 | `pcb/moNa2_R/moNa2_R.kicad_pro` | 右手基板 KiCad プロジェクト |
-| `pcb/moNa2_R/moNa2_R.kicad_sch` | 右手基板 回路図（20キー + PMW3610 6ピンヘッダ） |
+| `pcb/moNa2_R/moNa2_R.kicad_sch` | 右手基板 回路図（20キー + PMW3610 7ピン L字コンスルー） |
 | `pcb/moNa2_R/moNa2_R.kicad_pcb` | 右手基板 PCBレイアウト（2層配線済み・未配線0） |
 | `pcb/moNa2_R/moNa2_R_gerber.zip` | **右手基板 JLCPCB 発注用ガーバー/ドリル ZIP** |
 
@@ -27,6 +27,7 @@
 - **キースイッチ**: Kailh Choc v1 / Choc v2 (Lofree) 両対応ホットスワップソケット
   - 同一スイッチ位置に Choc v1 用（上側）と Choc v2/Lofree 用（下側・180°反転）のソケットパッドを併設し、基板内で電気接続済みです。使用するスイッチに合わせて片方のソケットのみはんだ付けしてください。
 - **MCU**: Seeed Studio XIAO nRF52840 × 2（裏面 `BAT+` / `BAT-` / `NFC1` / `NFC2` は裏側からハンダを流し込めるスルーホール付きパッド）
+- **トラックボール接続 (`J_TB`)**: 右手 `SW20` 左側のトラックボール切り欠き縦辺沿いに **7ピン L字コンスルー（2.54mmピッチ・縦向き）** を配置（`torabo-spacer.stl` の固定穴位置に整列）
 - **M2 ネジ穴**: 左右各 5箇所（Ø2.3mm NPTH、`case-2.3mf` ボス位置一致）
 - **電源スイッチ**: 左右のケース側壁ポケット（`Y = -9.5mm` 付近）に揃えて配置
 
@@ -59,10 +60,11 @@
 | `COL4` | 裏面 `NFC2` | P0.10 | マトリクス Col 10 |
 | `J_TB` Pin 1 (`3V3`) | `3V3` | - | PMW3610 電源 3.3V |
 | `J_TB` Pin 2 (`GND`) | `GND` | - | PMW3610 GND |
-| `J_TB` Pin 3 (`SCK`) | D5 | P0.05 | PMW3610 SPI SCK |
-| `J_TB` Pin 4 (`SDIO`) | D4 | P0.04 | PMW3610 3線SPI SDIO (MOSI/MISO) |
+| `J_TB` Pin 3 (`SDIO`) | D4 | P0.04 | PMW3610 3線SPI SDIO (MOSI/MISO) |
+| `J_TB` Pin 4 (`SCK`) | D5 | P0.05 | PMW3610 SPI SCK |
 | `J_TB` Pin 5 (`NCS`) | 裏面 `NFC1` | P0.09 | PMW3610 SPI CS |
 | `J_TB` Pin 6 (`MOT`) | D0 | P0.02 | PMW3610 MOTION (IRQ) |
+| `J_TB` Pin 7 (`NRST`) | NC | - | PMW3610 リセット（未使用・基板側でプルアップ） |
 
 ---
 
@@ -74,7 +76,7 @@
 | Kailh ホットスワップソケット (Choc v1 または Choc v2 用) | 42 | 17mm 狭ピッチ |
 | ダイオード `1N4148W` (SOD-123) | 42 | 裏面 (`B.Cu`) 実装、カソード帯をシルク印に合わせる |
 | ロープロファイル ロータリーエンコーダ `EC11` | 1 | 左手 `ENC1` |
-| PMW3610 トラックボールセンサーモジュール基板 | 1 | 右手 `J_TB` へ L字ピンヘッダ (2.54mm 6P) 等で接続 |
+| PMW3610 トラックボール読み取り基板 + 7ピン L字コンスルー | 1 | 右手 `J_TB`（2.54mm 7P 縦向き・左向き差し込み） |
 | スライドスイッチ `MSK12C02` (1P2T 横向き SMD) | 2 | 電源スイッチ `SW_PWR`（裏面実装） |
 | バッテリーコネクタ `JST PH 2pin` (2.0mm ピッチ) | 2 | `J_BAT`（直接はんだ付けも可） |
 | LiPo バッテリー (3.7V, 保護回路付き) | 2 | ケース底面ポケット（約 70×25mm）に収まる薄型品 |
