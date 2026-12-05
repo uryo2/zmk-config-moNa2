@@ -27,13 +27,13 @@
 - **キースイッチ**: Kailh Choc v1 / Choc v2 (Lofree) 両対応ホットスワップソケット
   - 同一スイッチ位置に Choc v1 用（上側）と Choc v2/Lofree 用（下側・180°反転）のソケットパッドを併設し、基板内で電気接続済みです。使用するスイッチに合わせて片方のソケットのみはんだ付けしてください。
 - **MCU**: Seeed Studio XIAO nRF52840 × 2（裏面 `BAT+` / `BAT-` / `NFC1` / `NFC2` は裏側からハンダを流し込めるスルーホール付きパッド）
-- **トラックボール接続 (`J_TB`)**: 右手 `SW20` 左側のトラックボール切り欠き縦辺沿いに **7ピン L字コンスルー（2.54mmピッチ・縦向き）** を配置（`torabo-spacer.stl` の固定穴位置に整列）
+- **トラックボール接続 (`J_TB`)**: 右手 `SW20` 左側に **トッププレート外側へ突き出す専用タブ（幅 3.25mm）** を設け、そこに **7ピン L字コンスルー（2.54mmピッチ・縦向き、Pin 1 四角パッドが上側）** を配置（トッププレート非干渉、`torabo-spacer.stl` 固定穴に整列）
 - **M2 ネジ穴**: 左右各 5箇所（Ø2.3mm NPTH、`case-2.3mf` ボス位置一致）
 - **電源スイッチ**: 左右のケース側壁ポケット（`Y = -9.5mm` 付近）に揃えて配置
 
 ---
 
-## 3. ピンアサイン（ZMK 定義準拠）
+## 3. ピンアサイン（ZMK 定義 / roBa・COROPIT 互換 7ピン L字コンスルー準拠）
 
 ### 共通（Row / 電源）
 | 信号 | XIAO ピン | nRF52840 | 用途 |
@@ -58,13 +58,13 @@
 | --- | --- | --- | --- |
 | `COL0`〜`COL3` | D10, D9, D8, D7 | P1.15〜P1.12 | マトリクス Col 6〜9 (`col-offset = 6`) |
 | `COL4` | 裏面 `NFC2` | P0.10 | マトリクス Col 10 |
-| `J_TB` Pin 1 (`3V3`) | `3V3` | - | PMW3610 電源 3.3V |
-| `J_TB` Pin 2 (`GND`) | `GND` | - | PMW3610 GND |
-| `J_TB` Pin 3 (`SDIO`) | D4 | P0.04 | PMW3610 3線SPI SDIO (MOSI/MISO) |
-| `J_TB` Pin 4 (`SCK`) | D5 | P0.05 | PMW3610 SPI SCK |
-| `J_TB` Pin 5 (`NCS`) | 裏面 `NFC1` | P0.09 | PMW3610 SPI CS |
-| `J_TB` Pin 6 (`MOT`) | D0 | P0.02 | PMW3610 MOTION (IRQ) |
-| `J_TB` Pin 7 (`NRST`) | NC | - | PMW3610 リセット（未使用・基板側でプルアップ） |
+| `J_TB` Pin 1 (`SCLK`, 四角・上) | D5 | P0.05 | PMW3610 SPI SCLK |
+| `J_TB` Pin 2 (`NCS`) | 裏面 `NFC1` | P0.09 | PMW3610 SPI CS |
+| `J_TB` Pin 3 (`GND`) | `GND` | - | PMW3610 GND |
+| `J_TB` Pin 4 (`3V3`) | `3V3` | - | PMW3610 電源 3.3V |
+| `J_TB` Pin 5 (`NC`) | NC | - | 未接続（roBa / PMW3610 互換） |
+| `J_TB` Pin 6 (`SDIO`) | D4 | P0.04 | PMW3610 3線SPI SDIO (MOSI/MISO) |
+| `J_TB` Pin 7 (`MOT`, 下) | D0 | P0.02 | PMW3610 MOTION (IRQ) |
 
 ---
 
