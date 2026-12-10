@@ -366,6 +366,17 @@
             quick-tap-ms = <0>;
         };
 
+        mt_exit_AML_300: mt_exit_AML_300 {
+            compatible = "zmk,behavior-hold-tap";
+            label = "MT_exit_AML_300";
+            bindings = <&kp>, <&kp_exit_AML>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <300>;
+            flavor = "balanced";
+            quick-tap-ms = <0>;
+        };
+
         lt_exit_AML: lt_exit_AML {
             compatible = "zmk,behavior-hold-tap";
             label = "LT_exit_AML";
@@ -582,10 +593,10 @@
         default_layer {
             display-name = "Default";
             bindings = <
-&mt ESCAPE Q                   &kp W                     &kp E         &kp R        &kp T                                                                &kp Y        &kp U  &kp I             &kp O            &mt JP_MINUS P
-&hold_pref_shift LEFT_SHIFT A  &hold_pref_shift LC(S) S  &kp D         &lt 7 F      &kp G                                                 &mt PRINTSCREEN F5  &kp H        &kp J  &kp K             &lt 5 L          &lt 1 JP_COLON
-&hold_pref_shift LEFT_SHIFT Z  &mt LC(X) X               &mt LC(C) C   &mt LC(V) V  &kp B                   &lt 6 ESCAPE                  &lt 6 ESC      &kp N        &kp M  &mt JP_SQT COMMA  &mt JP_SEMI DOT  &hold_pref_shift RIGHT_SHIFT SLASH
-&mo 11                         &kp LEFT_COMMAND          &kp LEFT_ALT  &lt 9 GRAVE  &mt LEFT_CONTROL SPACE  &mt_exit_AML_on_tap LEFT_SHIFT INT_HENKAN    &kp BACKSPACE  &lt 8 ENTER                                            &mo 7
+&mt ESCAPE Q                   &kp W                         &kp E                         &kp R                         &kp T                                                                                     &kp Y          &kp U  &kp I             &kp O            &mt JP_MINUS P
+&hold_pref_shift LEFT_SHIFT A  &hold_pref_shift LC(S) S      &kp D                         &lt 7 F                       &kp G                                                                 &mt PRINTSCREEN F5  &kp H          &kp J  &kp K             &lt 5 L          &lt 1 JP_COLON
+&hold_pref_shift LEFT_SHIFT Z  &mt_exit_AML_300 LC(X) X      &mt_exit_AML_300 LC(C) C      &mt_exit_AML_300 LC(V) V      &kp B                                   &lt 6 ESCAPE                  &lt 6 ESC           &kp N          &kp M  &mt JP_SQT COMMA  &mt JP_SEMI DOT  &hold_pref_shift RIGHT_SHIFT SLASH
+&mo 11                         &kp LEFT_COMMAND              &kp LEFT_ALT                  &lt_exit_AML 9 GRAVE          &mt_exit_AML_300 LEFT_CONTROL SPACE     &mt_exit_AML_on_tap LEFT_SHIFT INT_HENKAN         &kp BACKSPACE  &lt 8 ENTER                                        &mo 7
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -606,10 +617,10 @@
         mac_default_layer {
             display-name = "Mac";
             bindings = <
-&mt ESCAPE Q                   &kp W                     &kp E         &kp R               &kp T                                                                   &kp Y          &kp U  &kp I             &kp O            &mt JP_MINUS P
-&hold_pref_shift LEFT_SHIFT A  &hold_pref_shift LG(S) S  &kp D         &lt 7 F             &kp G                                                 &mt PRINTSCREEN F5  &kp H          &kp J  &kp K             &lt 5 L          &lt 1 JP_COLON
-&hold_pref_shift LEFT_SHIFT Z  &mt LG(X) X               &mt LG(C) C   &mt LG(V) V         &kp B                   &lt 6 ESCAPE                  &lt 6 ESC         &kp N          &kp M  &mt JP_SQT COMMA  &mt JP_SEMI DOT  &hold_pref_shift RIGHT_SHIFT SLASH
-&mo 11                         &kp LEFT_CONTROL          &kp LEFT_ALT  &lt 12 LANGUAGE_2   &mt LEFT_COMMAND SPACE  &mt_exit_AML_on_tap LEFT_SHIFT LANGUAGE_1       &kp BACKSPACE  &lt 8 ENTER                                            &mo 7
+&mt ESCAPE Q                   &kp W                         &kp E                         &kp R                         &kp T                                                                                     &kp Y          &kp U  &kp I             &kp O            &mt JP_MINUS P
+&hold_pref_shift LEFT_SHIFT A  &hold_pref_shift LG(S) S      &kp D                         &lt 7 F                       &kp G                                                                 &mt PRINTSCREEN F5  &kp H          &kp J  &kp K             &lt 5 L          &lt 1 JP_COLON
+&hold_pref_shift LEFT_SHIFT Z  &mt_exit_AML_300 LG(X) X      &mt_exit_AML_300 LG(C) C      &mt_exit_AML_300 LG(V) V      &kp B                                   &lt 6 ESCAPE                  &lt 6 ESC           &kp N          &kp M  &mt JP_SQT COMMA  &mt JP_SEMI DOT  &hold_pref_shift RIGHT_SHIFT SLASH
+&mo 11                         &kp LEFT_CONTROL              &kp LEFT_ALT                  &lt_exit_AML 12 LANGUAGE_2    &mt_exit_AML_300 LEFT_COMMAND SPACE     &mt_exit_AML_on_tap LEFT_SHIFT LANGUAGE_1         &kp BACKSPACE  &lt 8 ENTER                                        &mo 7
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -630,10 +641,10 @@
         MOUSE {
             display-name = "MOUSE";
             bindings = <
-&mt_exit_AML_on_tap ESCAPE Q  &kp_exit_AML W               &kp_exit_AML E               &kp_exit_AML R               &kp_exit_AML T                                                                                &kp_exit_AML Y  &kp_exit_AML U  &kp_exit_AML I                    &kp_exit_AML O                   &mt_exit_AML_on_tap JP_MINUS P
-&mt_exit_AML_on_tap LSHIFT A  &kp_exit_AML S               &kp_exit_AML D               &kp F                        &kp_exit_AML G                                                                 &trans         &kp_exit_AML H  &mkp MB1        &kp_exit_AML K                    &lt 5 L                          &lt 1 JP_COLON
-&mt_exit_AML_on_tap LSHIFT Z  &mt_exit_AML_on_tap LC(X) X  &mt_exit_AML_on_tap LC(C) C  &mt_exit_AML_on_tap LC(V) V  &kp_exit_AML B                          &lt 6 ESCAPE                           &lt 6 ESC      &kp_exit_AML N  &kp_exit_AML M  &mt_exit_AML_on_tap JP_SQT COMMA  &mt_exit_AML_on_tap JP_SEMI DOT  &mt_exit_AML_on_tap RIGHT_SHIFT SLASH
-&mo 11                        &kp LEFT_COMMAND             &kp LEFT_ALT                 &lt_exit_AML 9 GRAVE         &mt_exit_AML_on_tap LEFT_CONTROL SPACE  &mt_exit_AML_on_tap LEFT_SHIFT INT_HENKAN  &kp BACKSPACE  &lt 8 ENTER                                                                                        &mo 7
+&mt_exit_AML_on_tap ESCAPE Q  &kp_exit_AML W  &kp_exit_AML E  &kp_exit_AML R  &kp_exit_AML T                             &kp_exit_AML Y  &kp_exit_AML U  &kp_exit_AML I                    &kp_exit_AML O                   &mt_exit_AML_on_tap JP_MINUS P
+&mt_exit_AML_on_tap LSHIFT A  &kp_exit_AML S  &kp_exit_AML D  &kp F           &kp_exit_AML G             &trans          &kp_exit_AML H  &mkp MB1        &kp_exit_AML K                    &lt 5 L                          &lt 1 JP_COLON
+&mt_exit_AML_on_tap LSHIFT Z  &trans          &trans          &trans          &kp_exit_AML B  &lt 6 ESCAPE  &lt 6 ESC    &kp_exit_AML N  &kp_exit_AML M  &mt_exit_AML_on_tap JP_SQT COMMA  &mt_exit_AML_on_tap JP_SEMI DOT  &mt_exit_AML_on_tap RIGHT_SHIFT SLASH
+&mo 11                        &trans          &kp LEFT_ALT    &trans          &trans          &trans        &kp BACKSPACE  &lt 8 ENTER                                                                                      &mo 7
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
