@@ -5,12 +5,12 @@
       "Application": "Pcbnew",
       "Version": "7.0.11+dfsg-1build4"
     },
-    "CreationDate": "2026-12-06T02:27:46+00:00"
+    "CreationDate": "2026-12-14T09:35:26+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
-      "Name": "moNa2_R_tb10mm",
-      "GUID": "6d6f4e61-325f-4525-9f74-6231306d6d2e",
+      "Name": "moNa2_R_tb13.5mm",
+      "GUID": "6d6f4e61-325f-4525-9f74-6231332e356d",
       "Revision": "rev?"
     },
     "Size": {
@@ -32,37 +32,37 @@
   ],
   "FilesAttributes": [
     {
-      "Path": "moNa2_R_tb10mm-F_Cu.gtl",
+      "Path": "moNa2_R_tb13.5mm-F_Cu.gtl",
       "FileFunction": "Copper,L1,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "moNa2_R_tb10mm-B_Cu.gbl",
+      "Path": "moNa2_R_tb13.5mm-B_Cu.gbl",
       "FileFunction": "Copper,L2,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "moNa2_R_tb10mm-F_Silkscreen.gto",
+      "Path": "moNa2_R_tb13.5mm-F_Silkscreen.gto",
       "FileFunction": "Legend,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "moNa2_R_tb10mm-B_Silkscreen.gbo",
+      "Path": "moNa2_R_tb13.5mm-B_Silkscreen.gbo",
       "FileFunction": "Legend,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "moNa2_R_tb10mm-F_Mask.gts",
+      "Path": "moNa2_R_tb13.5mm-F_Mask.gts",
       "FileFunction": "SolderMask,Top",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "moNa2_R_tb10mm-B_Mask.gbs",
+      "Path": "moNa2_R_tb13.5mm-B_Mask.gbs",
       "FileFunction": "SolderMask,Bot",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "moNa2_R_tb10mm-Edge_Cuts.gm1",
+      "Path": "moNa2_R_tb13.5mm-Edge_Cuts.gm1",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
     }
