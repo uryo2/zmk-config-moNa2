@@ -281,6 +281,15 @@
             bindings = <&kp N0 &kp PERIOD>;
             label = "REPOINT";
         };
+
+        win_ime_off_exit_AML: win_ime_off_exit_AML {
+            compatible = "zmk,behavior-macro";
+            wait-ms = <20>;
+            tap-ms = <20>;
+            #binding-cells = <0>;
+            bindings = <&kp INTERNATIONAL_2 &kp GRAVE &exit_AML>;
+            label = "WIN_IME_OFF_EXIT_AML";
+        };
     };
 
     alt_tab: alt_tab {
@@ -387,6 +396,17 @@
             flavor = "balanced";
             quick-tap-ms = <0>;
             require-prior-idle-ms = <125>;
+        };
+
+        mt_win_ime_off: mt_win_ime_off {
+            compatible = "zmk,behavior-hold-tap";
+            label = "MT_WIN_IME_OFF";
+            bindings = <&kp>, <&win_ime_off_exit_AML>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "balanced";
+            quick-tap-ms = <0>;
         };
 
         lt_exit_AML: lt_exit_AML {
@@ -608,7 +628,7 @@
 &mt ESCAPE Q                   &kp W                         &kp E                         &kp R                         &kp T                                                                                     &kp Y          &kp U  &kp I             &kp O            &mt JP_MINUS P
 &hold_pref_shift LEFT_SHIFT A  &hold_pref_shift LC(S) S      &kp D                         &lt 7 F                       &kp G                                                                 &mt PRINTSCREEN F5  &kp H          &kp J  &kp K             &lt 5 L          &lt 1 JP_COLON
 &hold_pref_shift LEFT_SHIFT Z  &mt_exit_AML_300 LC(X) X      &mt_exit_AML_300 LC(C) C      &mt_exit_AML_300 LC(V) V      &kp B                                   &lt 6 ESCAPE                  &lt 6 ESC           &kp N          &kp M  &mt JP_SQT COMMA  &mt JP_SEMI DOT  &hold_pref_shift RIGHT_SHIFT SLASH
-&mo 11                         &kp LEFT_COMMAND              &kp LEFT_ALT                  &lt_exit_AML 9 GRAVE          &mt_exit_AML_hp LEFT_CONTROL SPACE      &mt_exit_AML_on_tap LEFT_SHIFT INT_HENKAN         &kp BACKSPACE  &lt 8 ENTER                                        &mo 7
+&mo 11                         &kp LEFT_COMMAND              &kp LEFT_ALT                  &lt_exit_AML 9 INTERNATIONAL_2  &mt_exit_AML_hp LEFT_CONTROL SPACE      &mt_win_ime_off LEFT_SHIFT 0                      &kp BACKSPACE  &lt 8 ENTER                                        &mo 7
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
