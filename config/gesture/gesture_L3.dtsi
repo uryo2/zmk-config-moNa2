@@ -16,8 +16,9 @@
         compatible = "zmk,input-processor-mouse-gesture";
         #input-processor-cells = <0>;
         enable-eager-mode;
-        stroke-size = <150>;
-        movement-threshold = <20>;
+        always-active;
+        stroke-size = <80>;
+        movement-threshold = <0>;
         idle-timeout-ms = <250>;
         gesture-cooldown-ms = <150>;
 

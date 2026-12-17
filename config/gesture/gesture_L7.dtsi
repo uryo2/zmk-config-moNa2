@@ -1,7 +1,8 @@
 &zip_mouse_gesture {
     enable-eager-mode;
-    stroke-size = <150>;
-    movement-threshold = <20>;
+    always-active;
+    stroke-size = <80>;
+    movement-threshold = <0>;
     idle-timeout-ms = <250>;
     gesture-cooldown-ms = <150>;
 
