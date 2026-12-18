@@ -210,6 +210,11 @@
             key-positions = <31 32>;
             slow-release;
         };
+
+        win_henkan {
+            bindings = <&kp_exit_AML INT_HENKAN>;
+            key-positions = <36 37>;
+        };
     };
 
     macros {
