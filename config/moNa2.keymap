@@ -412,6 +412,7 @@
             tapping-term-ms = <200>;
             flavor = "balanced";
             quick-tap-ms = <0>;
+            require-prior-idle-ms = <125>;
         };
 
         lt_exit_AML: lt_exit_AML {
@@ -481,7 +482,19 @@
             tapping-term-ms = <300>;
             flavor = "tap-preferred";
             quick-tap-ms = <200>;
+            require-prior-idle-ms = <125>;
             bindings = <&kp>, <&kp>;
+        };
+
+        hold_pref_shift_exit_AML: hold_pref_shift_exit_AML {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HOLD_PREF_SHIFT_EXIT_AML";
+            #binding-cells = <2>;
+            tapping-term-ms = <300>;
+            flavor = "tap-preferred";
+            quick-tap-ms = <200>;
+            require-prior-idle-ms = <125>;
+            bindings = <&kp>, <&kp_exit_AML>;
         };
 
         mtzeropoint: mtzeropoint {
@@ -679,8 +692,8 @@
             display-name = "MOUSE";
             bindings = <
 &mt_exit_AML_on_tap ESCAPE Q  &kp_exit_AML W  &kp_exit_AML E  &kp_exit_AML R  &kp_exit_AML T                             &kp_exit_AML Y  &kp_exit_AML U  &kp_exit_AML I                    &kp_exit_AML O                   &mt_exit_AML_on_tap JP_MINUS P
-&mt_exit_AML_on_tap LSHIFT A  &kp_exit_AML S  &kp_exit_AML D  &kp F           &kp_exit_AML G             &trans          &kp_exit_AML H  &mkp MB1        &kp_exit_AML K                    &lt 5 L                          &lt 1 JP_COLON
-&mt_exit_AML_on_tap LSHIFT Z  &trans          &trans          &trans          &kp_exit_AML B  &lt 6 ESCAPE  &lt 6 ESC    &kp_exit_AML N  &kp_exit_AML M  &mt_exit_AML_on_tap JP_SQT COMMA  &mt_exit_AML_on_tap JP_SEMI DOT  &mt_exit_AML_on_tap RIGHT_SHIFT SLASH
+&hold_pref_shift_exit_AML LSHIFT A  &kp_exit_AML S  &kp_exit_AML D  &kp F           &kp_exit_AML G             &trans          &kp_exit_AML H  &mkp MB1        &kp_exit_AML K                    &lt 5 L                          &lt 1 JP_COLON
+&hold_pref_shift_exit_AML LSHIFT Z  &trans          &trans          &trans          &kp_exit_AML B  &lt 6 ESCAPE  &lt 6 ESC    &kp_exit_AML N  &kp_exit_AML M  &mt_exit_AML_on_tap JP_SQT COMMA  &mt_exit_AML_on_tap JP_SEMI DOT  &hold_pref_shift_exit_AML RIGHT_SHIFT SLASH
 &mo 11                        &trans          &kp LEFT_ALT    &trans          &trans          &trans        &kp BACKSPACE  &lt 8 ENTER                                                                                      &mo 7
             >;
 
