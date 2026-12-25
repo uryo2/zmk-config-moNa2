@@ -736,7 +736,7 @@ static int pmw3610_report_data(const struct device *dev) {
             is_macos = (cur_os == ZMK_OS_MACOS || cur_os == ZMK_OS_IOS);
 #endif
             int32_t scroll_tick = is_macos
-                ? MAX(1, CONFIG_PMW3610_SCROLL_TICK / 3)
+                ? MAX(1, (CONFIG_PMW3610_SCROLL_TICK * 7) / 16)
                 : CONFIG_PMW3610_SCROLL_TICK;
             
             #ifdef CONFIG_PMW3610_SCROLL_ACCELERATION
@@ -757,9 +757,13 @@ static int pmw3610_report_data(const struct device *dev) {
                     // 感度設定を反映
                     acceleration *= base_sensitivity;
 
-                    // macOS では OS 側の低速ブレーキが強いため、低速域を 1.0 倍未満に減衰させない
-                    if (is_macos && acceleration < 1.0f) {
-                        acceleration = 1.0f;
+                    // macOS では OS 側の加速カーブがあるため、低速域の下限を 1.0・高速域の上限を 4.0 に抑える
+                    if (is_macos) {
+                        if (acceleration < 1.0f) {
+                            acceleration = 1.0f;
+                        } else if (acceleration > 4.0f) {
+                            acceleration = 4.0f;
+                        }
                     }
                     
                     // 加速係数を適用
