@@ -14,6 +14,9 @@
 #include <zephyr/sys/byteorder.h>
 #include <zephyr/input/input.h>
 #include <zmk/keymap.h>
+#if IS_ENABLED(CONFIG_ZMK_OS_DETECTION)
+#include <cormoran/os-detection/os_detection.h>
+#endif
 #include "pmw3610.h"
 
 #include <zephyr/logging/log.h>
@@ -726,6 +729,15 @@ static int pmw3610_report_data(const struct device *dev) {
             int32_t movement = abs(x) + abs(y);
             int32_t accel_x = x;
             int32_t accel_y = y;
+
+            bool is_macos = false;
+#if IS_ENABLED(CONFIG_ZMK_OS_DETECTION)
+            enum zmk_os cur_os = zmk_os_detection_current();
+            is_macos = (cur_os == ZMK_OS_MACOS || cur_os == ZMK_OS_IOS);
+#endif
+            int32_t scroll_tick = is_macos
+                ? MAX(1, CONFIG_PMW3610_SCROLL_TICK / 3)
+                : CONFIG_PMW3610_SCROLL_TICK;
             
             #ifdef CONFIG_PMW3610_SCROLL_ACCELERATION
                 int64_t current_time = k_uptime_get();
@@ -744,6 +756,11 @@ static int pmw3610_report_data(const struct device *dev) {
                     
                     // 感度設定を反映
                     acceleration *= base_sensitivity;
+
+                    // macOS では OS 側の低速ブレーキが強いため、低速域を 1.0 倍未満に減衰させない
+                    if (is_macos && acceleration < 1.0f) {
+                        acceleration = 1.0f;
+                    }
                     
                     // 加速係数を適用
                     accel_x = (int32_t)(x * acceleration);
@@ -761,54 +778,58 @@ static int pmw3610_report_data(const struct device *dev) {
             data->scroll_delta_x += accel_x;
             data->scroll_delta_y += accel_y;
                     
-            if (abs(data->scroll_delta_y) > CONFIG_PMW3610_SCROLL_TICK) {
+            if (abs(data->scroll_delta_y) > scroll_tick) {
+                int8_t scroll_dir_y =
+                    data->scroll_delta_y > 0 ? PMW3610_SCROLL_Y_NEGATIVE : PMW3610_SCROLL_Y_POSITIVE;
                 // イベント数制限
-                int event_count = abs(data->scroll_delta_y) / CONFIG_PMW3610_SCROLL_TICK;
+                int event_count = abs(data->scroll_delta_y) / scroll_tick;
                 const int MAX_EVENTS = 10;
                 if (event_count > MAX_EVENTS) {
                     event_count = MAX_EVENTS;
                     // 制限された残りの値を保持
                     if (data->scroll_delta_y > 0) {
-                        data->scroll_delta_y -= (MAX_EVENTS * CONFIG_PMW3610_SCROLL_TICK);
+                        data->scroll_delta_y -= (MAX_EVENTS * scroll_tick);
                     } else {
-                        data->scroll_delta_y += (MAX_EVENTS * CONFIG_PMW3610_SCROLL_TICK);
+                        data->scroll_delta_y += (MAX_EVENTS * scroll_tick);
                     }
                     // 残り値の時間を記録
                     data->last_remainder_time = k_uptime_get();
                 } else {
                     // 通常通り余りを計算
-                    data->scroll_delta_y = data->scroll_delta_y % CONFIG_PMW3610_SCROLL_TICK;
+                    data->scroll_delta_y = data->scroll_delta_y % scroll_tick;
                 }
                 
                 for (int i = 0; i < event_count; i++) {
                     input_report_rel(dev, INPUT_REL_WHEEL,
-                                data->scroll_delta_y > 0 ? PMW3610_SCROLL_Y_NEGATIVE : PMW3610_SCROLL_Y_POSITIVE,
+                                scroll_dir_y,
                                 (i == event_count - 1),
                                 K_MSEC(10));
                 }
                 data->scroll_delta_x = 0;
-            } else if (abs(data->scroll_delta_x) > CONFIG_PMW3610_SCROLL_TICK) {
+            } else if (abs(data->scroll_delta_x) > scroll_tick) {
+                int8_t scroll_dir_x =
+                    data->scroll_delta_x > 0 ? PMW3610_SCROLL_X_NEGATIVE : PMW3610_SCROLL_X_POSITIVE;
                 // イベント数制限
-                int event_count = abs(data->scroll_delta_x) / CONFIG_PMW3610_SCROLL_TICK;
+                int event_count = abs(data->scroll_delta_x) / scroll_tick;
                 const int MAX_EVENTS = 10;
                 if (event_count > MAX_EVENTS) {
                     event_count = MAX_EVENTS;
                     // 制限された残りの値を保持
                     if (data->scroll_delta_x > 0) {
-                        data->scroll_delta_x -= (MAX_EVENTS * CONFIG_PMW3610_SCROLL_TICK);
+                        data->scroll_delta_x -= (MAX_EVENTS * scroll_tick);
                     } else {
-                        data->scroll_delta_x += (MAX_EVENTS * CONFIG_PMW3610_SCROLL_TICK);
+                        data->scroll_delta_x += (MAX_EVENTS * scroll_tick);
                     }
                     // 残り値の時間を記録
                     data->last_remainder_time = k_uptime_get();
                 } else {
                     // 通常通り余りを計算
-                    data->scroll_delta_x = data->scroll_delta_x % CONFIG_PMW3610_SCROLL_TICK;
+                    data->scroll_delta_x = data->scroll_delta_x % scroll_tick;
                 }
                 
                 for (int i = 0; i < event_count; i++) {
                     input_report_rel(dev, INPUT_REL_HWHEEL,
-                                data->scroll_delta_x > 0 ? PMW3610_SCROLL_X_NEGATIVE : PMW3610_SCROLL_X_POSITIVE,
+                                scroll_dir_x,
                                 (i == event_count - 1),
                                 K_MSEC(10));
                 }
