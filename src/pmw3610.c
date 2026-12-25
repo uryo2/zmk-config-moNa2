@@ -736,47 +736,41 @@ static int pmw3610_report_data(const struct device *dev) {
             is_macos = (cur_os == ZMK_OS_MACOS || cur_os == ZMK_OS_IOS);
 #endif
             int32_t scroll_tick = is_macos
-                ? MAX(1, (CONFIG_PMW3610_SCROLL_TICK * 10) / 16)
+                ? MAX(1, (CONFIG_PMW3610_SCROLL_TICK * 12) / 16)
                 : CONFIG_PMW3610_SCROLL_TICK;
             
             #ifdef CONFIG_PMW3610_SCROLL_ACCELERATION
-                int64_t current_time = k_uptime_get();
-                int64_t delta_time = data->last_scroll_time > 0 ? 
-                                    current_time - data->last_scroll_time : 0;
-                
-                // 速度を計算（有効な時間差がある場合のみ）
-                if (delta_time > 0 && delta_time < 100) {  // 100ms以上経過したら速度計算をリセット
-                    float speed = (float)movement / delta_time;
+                // macOS は OS 側で強いスクロール加速がかかるため、ファーム側加速を無効（1.0倍固定）にして二重加速を防ぐ
+                if (!is_macos) {
+                    int64_t current_time = k_uptime_get();
+                    int64_t delta_time = data->last_scroll_time > 0 ? 
+                                        current_time - data->last_scroll_time : 0;
                     
-                    // より積極的なシグモイド関数を使用した加速曲線
-                    float base_sensitivity = (float)CONFIG_PMW3610_SCROLL_SENSITIVITY / 2.5f;
-                    
-                    // より大きな加速効果（最大10倍まで）
-                    float acceleration = 1.0f + 9.0f * (1.0f / (1.0f + expf(-0.5f * (speed - 8.0f))));
-                    
-                    // 感度設定を反映
-                    acceleration *= base_sensitivity;
-
-                    // macOS では OS 側の加速カーブがあるため、低速域の下限を 1.0・高速域の上限を 2.5 に抑える
-                    if (is_macos) {
-                        if (acceleration < 1.0f) {
-                            acceleration = 1.0f;
-                        } else if (acceleration > 2.5f) {
-                            acceleration = 2.5f;
-                        }
+                    // 速度を計算（有効な時間差がある場合のみ）
+                    if (delta_time > 0 && delta_time < 100) {  // 100ms以上経過したら速度計算をリセット
+                        float speed = (float)movement / delta_time;
+                        
+                        // より積極的なシグモイド関数を使用した加速曲線
+                        float base_sensitivity = (float)CONFIG_PMW3610_SCROLL_SENSITIVITY / 2.5f;
+                        
+                        // より大きな加速効果（最大10倍まで）
+                        float acceleration = 1.0f + 9.0f * (1.0f / (1.0f + expf(-0.5f * (speed - 8.0f))));
+                        
+                        // 感度設定を反映
+                        acceleration *= base_sensitivity;
+                        
+                        // 加速係数を適用
+                        accel_x = (int32_t)(x * acceleration);
+                        accel_y = (int32_t)(y * acceleration);
+                        
+                        // 小さな動きは維持するが、大きな動きは加速する
+                        if (abs(x) <= 1) accel_x = x;
+                        if (abs(y) <= 1) accel_y = y;
                     }
                     
-                    // 加速係数を適用
-                    accel_x = (int32_t)(x * acceleration);
-                    accel_y = (int32_t)(y * acceleration);
-                    
-                    // 小さな動きは維持するが、大きな動きは加速する
-                    if (abs(x) <= 1) accel_x = x;
-                    if (abs(y) <= 1) accel_y = y;
+                    // 時間と移動量を記録
+                    data->last_scroll_time = current_time;
                 }
-                
-                // 時間と移動量を記録
-                data->last_scroll_time = current_time;
             #endif
 
             data->scroll_delta_x += accel_x;
